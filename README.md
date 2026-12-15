@@ -36,7 +36,7 @@ It also includes separately generated websites from the `sites/` directory at pr
 
 `https://jerrypeter259.github.io/astronova-studio/<project-id>/`
 
-Generated websites receive a visible **Built with AstroNova Studio** credit. Publishing uses GitHub Pages (not Cloudflare). AstroNova only displays a saved project's public URL after the Pages workflow succeeds and the URL responds successfully; a preview inside the app is not a public website URL.
+Generated websites receive a visible **Built with AstroNova Studio** credit. Publishing uses GitHub Pages (not Cloudflare). When a user asks Astro AI to create a website, AstroNova saves the generated project and then offers a confirmation before automatically publishing it. After the Pages workflow succeeds and the public URL responds successfully, the live link appears on the AI project card and is saved to the project. A preview inside the app is not a public website URL.
 
 To enable hosting, open the repository's **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. Website publishing also needs a fine-grained GitHub personal access token limited to this repository with **Contents: Read and write** and **Actions: Read-only** permissions. Store it in Supabase Edge Function secrets as `ASTRONOVA_GITHUB_TOKEN`. Never place the token in frontend code or chat. A parent or guardian should help with account settings and protect the token.
 
