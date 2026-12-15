@@ -20,6 +20,8 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: npx cap add android
+      - name: Register AstroNova email deep link
+        run: node scripts/configure-android-deeplinks.mjs
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Publish direct APK download
