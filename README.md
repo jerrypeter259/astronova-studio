@@ -44,13 +44,14 @@ The GitHub Pages workflow still requires GitHub Pages to be enabled in the repos
 - Terms of use: `public/terms.html`
 - The app links to both pages from the sign-up screen, Settings and footer.
 - The developer must add a monitored support email to the official app listing before public distribution. Self-service account deletion is not currently available.
+- The current OpenRouter privacy policy states its service is for people aged 18 or older. The adult app administrator must confirm provider eligibility for the intended audience before enabling AI in a public release; do not bypass provider age rules.
 - Saved projects are protected by Row Level Security policies restricted to the authenticated owner. The `astro-chat` and `astro-publish` Edge Functions require authenticated sessions.
 
 ## Build
 Run `npm install`, then `npm run build`.
 
 ## Android APK
-GitHub Actions builds a debug APK on relevant app-code changes to main. The workflow applies the AstroNova adaptive Android launcher icon and registers the email deep link. The AstroNova Overview includes a **Build APK** shortcut that opens the Android workflow; sign in to GitHub and select **Run workflow** to start a manual build. When the run succeeds, download `app-debug.apk` from the repository's Releases page. The debug APK is for testing, not a release-signed public distribution package. A persistent release signing key and protected GitHub secrets are required before producing an upgradeable public release.
+GitHub Actions builds a debug APK on relevant app-code changes to main. The workflow applies the AstroNova adaptive Android launcher icon and registers the email deep link. The AstroNova Overview includes a **Build APK** shortcut that opens the Android workflow; sign in to GitHub and select **Run workflow** to start a manual build. When the run succeeds, download `app-debug.apk` from the repository's Releases page. The workflow creates a debug test APK unless all four protected GitHub Actions secrets are configured: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD. With those secrets, it creates a signed release APK. A parent or guardian should create and securely store the long-lived signing key; never commit the keystore or passwords.
 
 ## Current limitations
 The Website, App, Game, and Code studios currently create editable HTML starter projects. They are not yet full visual no-code builders, native Android app generators, or advanced 2D/3D game engines. Project files are saved in the signed-in user's Supabase account. AI usage is subject to OpenRouter free-model availability and rate limits. Never put provider secrets in frontend code.
