@@ -1,10 +1,16 @@
-name: Publish AstroNova websites
+name: Publish AstroNova web app and websites
 
 on:
   push:
     branches: [main]
     paths:
       - "sites/**"
+      - "src/**"
+      - "public/**"
+      - "index.html"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.js"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -24,16 +30,30 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout website files
+      - name: Check out AstroNova
         uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build AstroNova web app
+        env:
+          VITE_BASE_PATH: /astronova-studio/
+        run: npm run build
+      - name: Include separately published websites
+        run: |
+          if [ -d sites ]; then
+            cp -R sites/. dist/
+          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - name: Upload generated websites
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: sites
-      - name: Deploy websites
+          path: dist
+      - name: Deploy AstroNova and published websites
         id: deployment
         uses: actions/deploy-pages@v4

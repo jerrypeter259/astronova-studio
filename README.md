@@ -28,19 +28,25 @@ In Supabase Dashboard, open **Project Settings → Edge Functions → Secrets** 
 
 ## Website publishing
 
-Generated websites receive a visible **Built with AstroNova Studio** credit. Publishing uses GitHub Pages (not Cloudflare). The Pages workflow deploys the `sites/` directory from the public repository. Each saved website is published to a stable project-specific path under:
+The Pages workflow builds and hosts the AstroNova browser app at:
+
+`https://jerrypeter259.github.io/astronova-studio/`
+
+It also includes separately generated websites from the `sites/` directory at project-specific paths, for example:
 
 `https://jerrypeter259.github.io/astronova-studio/<project-id>/`
 
-AstroNova only displays the public URL after the Pages workflow succeeds and the URL responds successfully. A generated in-app preview is not a public website URL.
+Generated websites receive a visible **Built with AstroNova Studio** credit. Publishing uses GitHub Pages (not Cloudflare). AstroNova only displays a saved project's public URL after the Pages workflow succeeds and the URL responds successfully; a preview inside the app is not a public website URL.
 
-To enable publishing, first open the repository's **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. Then create a fine-grained GitHub personal access token limited to this repository with **Contents: Read and write** and **Actions: Read-only** permissions. Store it in Supabase Edge Function secrets as `ASTRONOVA_GITHUB_TOKEN`. Never place the token in frontend code or chat. A parent or guardian should help with account settings and protect the token. The GitHub Pages workflow uses the repository's GitHub Actions token to deploy the static files.
+To enable hosting, open the repository's **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. Website publishing also needs a fine-grained GitHub personal access token limited to this repository with **Contents: Read and write** and **Actions: Read-only** permissions. Store it in Supabase Edge Function secrets as `ASTRONOVA_GITHUB_TOKEN`. Never place the token in frontend code or chat. A parent or guardian should help with account settings and protect the token.
+
+For browser sign-up and password reset, add `https://jerrypeter259.github.io/astronova-studio/` to Supabase **Authentication → URL Configuration → Redirect URLs**. Keep the Android callback `com.astronova.studio://auth/callback` in the allow-list as well.
 
 ## Build
 Run `npm install`, then `npm run build`.
 
 ## Android APK
-GitHub Actions builds a debug APK on pushes to main. The debug APK is for testing, not a Play Store release-signed package.
+GitHub Actions builds a debug APK on pushes to main. The AstroNova Overview includes a **Build APK** shortcut that opens the Android workflow; sign in to GitHub and select **Run workflow** to start a manual build. When the run succeeds, download `app-debug.apk` from the repository's Releases page. The debug APK is for testing, not a Play Store release-signed package.
 
 ## Current limitations
 The Website, App, Game, and Code studios currently create editable HTML starter projects. They are not yet full visual no-code builders, native Android app generators, or advanced 2D/3D game engines. Project files are saved in the signed-in user's Supabase account. AI usage is subject to OpenRouter free-model availability and rate limits. Never put provider secrets in frontend code.

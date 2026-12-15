@@ -43,3 +43,16 @@
 @media(max-width:760px){.chat-created-project{width:100%;margin:10px 0}.chat-created-project iframe{height:220px}.chat-created-title{align-items:flex-start;flex-direction:column}}
 
 .published-link{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 12px;border:1px solid #8c69d0;border-radius:9px;background:#21163a;color:#e0ccff;font-size:11px;text-decoration:none}.published-link:hover{background:#30204f}@media(max-width:760px){.editor-toolbar .published-link{flex-basis:100%;justify-content:center}}
+
+.apk-panel{display:flex;align-items:center;gap:17px;margin-top:17px;padding:20px;border:1px solid #8c69d044;border-radius:17px;background:linear-gradient(105deg,#17132d,#1e1536)}
+.apk-icon{width:48px;height:48px;display:grid;place-items:center;flex-shrink:0;border-radius:14px;background:#31225a;color:#d6c1ff}
+.apk-copy{flex:1;min-width:0}
+.apk-copy label{padding:0;color:#b69af2;font-size:10px;letter-spacing:1.7px;font-weight:700}
+.apk-copy h2{margin:6px 0;font:600 17px 'Space Grotesk';color:#fff}
+.apk-copy p{margin:0 0 5px;color:#b9b0cc;font-size:11px;line-height:1.6}
+.apk-copy small{color:#a895c2;font-size:10px;line-height:1.5}
+.apk-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:145px}
+.apk-actions .primary{text-decoration:none;white-space:nowrap}
+.apk-download{display:inline-flex;justify-content:center;align-items:center;gap:6px;padding:9px 11px;border:1px solid #ffffff25;border-radius:9px;background:#ffffff08;color:#d8c8f5;text-decoration:none;font-size:11px}
+.apk-download:hover{background:#ffffff14}
+@media(max-width:760px){.apk-panel{align-items:flex-start;flex-wrap:wrap;padding:16px;gap:12px}.apk-copy{flex:1 1 calc(100% - 65px)}.apk-actions{width:100%;flex-direction:row;flex-wrap:wrap}.apk-actions>*{flex:1;min-width:130px}}
