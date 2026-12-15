@@ -11,6 +11,15 @@ Mobile-first React + Vite creative workspace with Capacitor Android packaging an
 - Astro AI chat through a Supabase Edge Function; the OpenRouter key stays server-side.
 - Workspace settings and sign-out.
 
+## Android email-confirmation redirect
+
+The Android app uses the native callback URL `com.astronova.studio://auth/callback`. In the Supabase Dashboard, open **Authentication → URL Configuration** for the `astronova-studio` project and:
+
+- Set **Site URL** to `com.astronova.studio://auth/callback`.
+- Add `com.astronova.studio://auth/callback` to **Redirect URLs**.
+
+The app's signup and password-reset requests explicitly use this URL. The Android build registers the matching scheme and the Capacitor App plugin restores the Supabase session when the callback opens the app. If a custom email template builds a callback URL manually using `{{ .SiteURL }}`, update it to use `{{ .RedirectTo }}`; the default `{{ .ConfirmationURL }}` template can remain as-is.
+
 ## Build
 Run `npm install`, then `npm run build`.
 
