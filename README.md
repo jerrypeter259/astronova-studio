@@ -28,7 +28,13 @@ In Supabase Dashboard, open **Project Settings → Edge Functions → Secrets** 
 
 ## Website publishing
 
-Generated websites are saved and previewable inside AstroNova. A public free hosting URL requires connecting a hosting provider/account and deploying the saved website; a free subdomain may be available depending on that provider's current plan and limits. A preview inside the app is not itself a public domain URL.
+Generated websites receive a visible **Built with AstroNova Studio** credit. Publishing uses GitHub Pages (not Cloudflare). The Pages workflow deploys the `sites/` directory from the public repository. Each saved website is published to a stable project-specific path under:
+
+`https://jerrypeter259.github.io/astronova-studio/<project-id>/`
+
+AstroNova only displays the public URL after the Pages workflow succeeds and the URL responds successfully. A generated in-app preview is not a public website URL.
+
+To enable publishing, create a fine-grained GitHub personal access token limited to this repository with **Contents: Read and write** and **Actions: Read-only** permissions. Store it in Supabase Edge Function secrets as `ASTRONOVA_GITHUB_TOKEN`. Never place the token in frontend code or chat. A parent or guardian should help create and protect the token. The GitHub Pages workflow uses the repository's GitHub Actions token to deploy the static files.
 
 ## Build
 Run `npm install`, then `npm run build`.
