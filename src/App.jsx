@@ -54,6 +54,7 @@ export default function App(){
 
  async function publishWebsite(project){
   if(!project||project.type!=='website'||publishing)return;
+  if(!window.confirm('Publish this website publicly? Its HTML source will be stored in the public AstroNova GitHub repository. Do not include passwords, private information, or API keys.'))return;
   setPublishing(true);setError('');setNotice('');
   try{
    const isOpen=activeProject?.id===project.id;
