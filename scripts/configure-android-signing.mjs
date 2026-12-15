@@ -20,9 +20,9 @@ if (!gradle.includes('signingConfigs {')) {
 }
 
 if (!gradle.includes('signingConfig signingConfigs.release')) {
-  const releaseBlock = /buildTypes\\s*\\{\\s*release\\s*\\{/;
+  const releaseBlock = /buildTypes\s*\{\s*release\s*\{/;
   if (!releaseBlock.test(gradle)) throw new Error('Could not find the release build type in Gradle.');
-  gradle = gradle.replace(releaseBlock, match => match + '\\n            signingConfig signingConfigs.release');
+  gradle = gradle.replace(releaseBlock, match => match + '\n            signingConfig signingConfigs.release');
 }
 
 fs.writeFileSync(gradlePath, gradle);
