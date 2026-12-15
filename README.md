@@ -26,27 +26,31 @@ The app's signup and password-reset requests explicitly use this URL. The Androi
 
 In Supabase Dashboard, open **Project Settings → Edge Functions → Secrets** and add `OPENROUTER_API_KEY` with your provider key. Do not put provider keys in React source, local storage, project files, generated websites, or APKs. The Astro AI Edge Function reads this secret server-side.
 
-## Website publishing
+## Website publishing and isolation
 
-The Pages workflow builds and hosts the AstroNova browser app at:
+Generated websites are stored in the public Supabase Storage bucket `astronova-sites`. Their public URLs use the Supabase project hostname, which is a different origin from the AstroNova workspace. This separation prevents generated HTML from running on the same origin as the signed-in app. A published site is public to anyone with its link.
+
+The `astro-publish` Edge Function verifies the signed-in user, checks ownership of the saved website project, and uses a server-side Supabase secret key to upload or remove the public HTML file. The public hosting bucket has a 200 KB object limit and accepts HTML files only. Never place secrets, passwords or private information in published content.
+
+The AstroNova browser app itself is intended to be hosted at:
 
 `https://jerrypeter259.github.io/astronova-studio/`
 
-It also includes separately generated websites from the `sites/` directory at project-specific paths, for example:
+The GitHub Pages workflow still requires GitHub Pages to be enabled in the repository and its deployment to complete successfully. The browser URL must not be advertised as live until that workflow passes.
 
-`https://jerrypeter259.github.io/astronova-studio/<project-id>/`
+## Privacy and terms
 
-Generated websites receive a visible **Built with AstroNova Studio** credit. Publishing uses GitHub Pages (not Cloudflare). When a user asks Astro AI to create a website, AstroNova saves the generated project and then offers a confirmation before automatically publishing it. After the Pages workflow succeeds and the public URL responds successfully, the live link appears on the AI project card and is saved to the project. A preview inside the app is not a public website URL.
-
-To enable hosting, open the repository's **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. Website publishing also needs a fine-grained GitHub personal access token limited to this repository with **Contents: Read and write** and **Actions: Read-only** permissions. Store it in Supabase Edge Function secrets as `ASTRONOVA_GITHUB_TOKEN`. Never place the token in frontend code or chat. A parent or guardian should help with account settings and protect the token.
-
-For browser sign-up and password reset, add `https://jerrypeter259.github.io/astronova-studio/` to Supabase **Authentication → URL Configuration → Redirect URLs**. Keep the Android callback `com.astronova.studio://auth/callback` in the allow-list as well.
+- Privacy policy: `public/privacy.html`
+- Terms of use: `public/terms.html`
+- The app links to both pages from the sign-up screen, Settings and footer.
+- The developer must add a monitored support email to the official app listing before public distribution. Self-service account deletion is not currently available.
+- Saved projects are protected by Row Level Security policies restricted to the authenticated owner. The `astro-chat` and `astro-publish` Edge Functions require authenticated sessions.
 
 ## Build
 Run `npm install`, then `npm run build`.
 
 ## Android APK
-GitHub Actions builds a debug APK on pushes to main. The AstroNova Overview includes a **Build APK** shortcut that opens the Android workflow; sign in to GitHub and select **Run workflow** to start a manual build. When the run succeeds, download `app-debug.apk` from the repository's Releases page. The debug APK is for testing, not a Play Store release-signed package.
+GitHub Actions builds a debug APK on relevant app-code changes to main. The workflow applies the AstroNova adaptive Android launcher icon and registers the email deep link. The AstroNova Overview includes a **Build APK** shortcut that opens the Android workflow; sign in to GitHub and select **Run workflow** to start a manual build. When the run succeeds, download `app-debug.apk` from the repository's Releases page. The debug APK is for testing, not a release-signed public distribution package. A persistent release signing key and protected GitHub secrets are required before producing an upgradeable public release.
 
 ## Current limitations
 The Website, App, Game, and Code studios currently create editable HTML starter projects. They are not yet full visual no-code builders, native Android app generators, or advanced 2D/3D game engines. Project files are saved in the signed-in user's Supabase account. AI usage is subject to OpenRouter free-model availability and rate limits. Never put provider secrets in frontend code.
@@ -54,4 +58,4 @@ The Website, App, Game, and Code studios currently create editable HTML starter 
 
 ## Astro AI conversation limits
 
-AstroNova does not impose a fixed message count, conversation count, or per-message character limit in the chat interface. The app sends the full conversation history currently open in the chat. Actual requests and responses remain subject to the selected AI provider's context window, rate limits, availability, and any usage or billing rules. This is not a promise of unlimited provider access or unlimited output length.
+AstroNova sends at most the 40 most recent messages per request, with a maximum of 12,000 characters per message and 60,000 characters total. The selected AI provider also applies its own context, output, availability, rate and usage limits. This is not a promise of unlimited provider access or unlimited output length.
