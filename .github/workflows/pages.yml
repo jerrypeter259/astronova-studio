@@ -1,4 +1,5 @@
 name: Publish AstroNova web app and websites
+# Re-run Pages deployment after repository Pages settings were enabled.
 
 on:
   push:
