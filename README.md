@@ -38,3 +38,8 @@ GitHub Actions builds a debug APK on pushes to main. The debug APK is for testin
 
 ## Current limitations
 The Website, App, Game, and Code studios currently create editable HTML starter projects. They are not yet full visual no-code builders, native Android app generators, or advanced 2D/3D game engines. Project files are saved in the signed-in user's Supabase account. AI usage is subject to OpenRouter free-model availability and rate limits. Never put provider secrets in frontend code.
+
+
+## Astro AI conversation limits
+
+AstroNova does not impose a fixed message count, conversation count, or per-message character limit in the chat interface. The app sends the full conversation history currently open in the chat. Actual requests and responses remain subject to the selected AI provider's context window, rate limits, availability, and any usage or billing rules. This is not a promise of unlimited provider access or unlimited output length.
