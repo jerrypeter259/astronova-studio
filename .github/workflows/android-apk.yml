@@ -26,12 +26,15 @@ jobs:
           distribution: temurin
           java-version: '21'
       - run: npm install
+      - name: Apply compatible dependency security fixes
+        run: npm audit fix
       - name: Report dependency security advisories
         run: |
           npm audit --json > npm-audit.json || true
           node -e "const report=require('./npm-audit.json'); console.log('Full dependency audit:', JSON.stringify(report.vulnerabilities || {}, null, 2))"
           npm audit --omit=dev --json > npm-audit-production.json || true
           node -e "const report=require('./npm-audit-production.json'); console.log('Production dependency audit:', JSON.stringify(report.vulnerabilities || {}, null, 2))"
+          npm audit --audit-level=high
       - run: npm run build
       - run: npx cap add android
       - name: Register AstroNova email deep link
