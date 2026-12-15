@@ -2,6 +2,14 @@ name: Build Android APK
 on:
   push:
     branches: [ main ]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "scripts/**"
+      - "index.html"
+      - "package.json"
+      - "capacitor.config.json"
+      - ".github/workflows/android-apk.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,6 +30,8 @@ jobs:
       - run: npx cap add android
       - name: Register AstroNova email deep link
         run: node scripts/configure-android-deeplinks.mjs
+      - name: Apply AstroNova adaptive launcher icon
+        run: node scripts/configure-android-branding.mjs
       - run: npx cap sync android
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - name: Publish direct APK download
