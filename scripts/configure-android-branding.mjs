@@ -50,10 +50,10 @@ fs.writeFileSync(mipmap + '/ic_launcher_round.xml', adaptive);
 const manifestPath = 'android/app/src/main/AndroidManifest.xml';
 if (!fs.existsSync(manifestPath)) throw new Error('AndroidManifest.xml was not found.');
 let manifest = fs.readFileSync(manifestPath, 'utf8');
-const appTag = /<application\\b([^>]*)>/s;
+const appTag = /<application\b([^>]*)>/s;
 if (!appTag.test(manifest)) throw new Error('Could not find the Android application element.');
 manifest = manifest.replace(appTag, (_match, attrs) => {
-  const clean = attrs.replace(/\\sandroid:icon="[^"]*"/, '').replace(/\\sandroid:roundIcon="[^"]*"/, '');
+  const clean = attrs.replace(/\sandroid:icon="[^"]*"/, '').replace(/\sandroid:roundIcon="[^"]*"/, '');
   return '<application' + clean + ' android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round">';
 });
 fs.writeFileSync(manifestPath, manifest);
