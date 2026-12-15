@@ -34,7 +34,7 @@ Generated websites receive a visible **Built with AstroNova Studio** credit. Pub
 
 AstroNova only displays the public URL after the Pages workflow succeeds and the URL responds successfully. A generated in-app preview is not a public website URL.
 
-To enable publishing, create a fine-grained GitHub personal access token limited to this repository with **Contents: Read and write** and **Actions: Read-only** permissions. Store it in Supabase Edge Function secrets as `ASTRONOVA_GITHUB_TOKEN`. Never place the token in frontend code or chat. A parent or guardian should help create and protect the token. The GitHub Pages workflow uses the repository's GitHub Actions token to deploy the static files.
+To enable publishing, first open the repository's **Settings → Pages → Build and deployment → Source** and select **GitHub Actions**. Then create a fine-grained GitHub personal access token limited to this repository with **Contents: Read and write** and **Actions: Read-only** permissions. Store it in Supabase Edge Function secrets as `ASTRONOVA_GITHUB_TOKEN`. Never place the token in frontend code or chat. A parent or guardian should help with account settings and protect the token. The GitHub Pages workflow uses the repository's GitHub Actions token to deploy the static files.
 
 ## Build
 Run `npm install`, then `npm run build`.
